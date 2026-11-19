@@ -32,6 +32,7 @@ DOMAIN-SUFFIX,longcat.chat
 DOMAIN-SUFFIX,gov.sg
 DOMAIN-SUFFIX,polyu.hk
 DOMAIN-SUFFIX,ust.hk
+DOMAIN-SUFFIX,arxiv.org
 DOMAIN-SUFFIX,openreview.net
 IP-CIDR,8.148.211.247/32,no-resolve
 IP-CIDR,47.237.200.116/32,no-resolve
