@@ -1,9 +1,9 @@
 format = """
-$os$username$sudo${custom.ssh_from}\
+$os$container$username${custom.ssh_from}\
 $hostname\
 $directory\
 $git_branch$git_state$git_status\
-$c$rust$golang$java$python$conda\
+$c$rust$python\
 $cmd_duration$time\
 $line_break\
 $env_var$character
@@ -16,7 +16,7 @@ $env_var$character
 # and use the os module below
 [username]
 show_always = true
-format = '[ $user ]($style)'
+format = '[$user ]($style)'
 disabled = false
 
 [custom.ssh_from]
@@ -24,10 +24,9 @@ command = 'echo "$SSH_CONNECTION" | awk "{print \$1}"'
 when = 'test -n "$SSH_CONNECTION"'
 format = 'from [$output](bold red) '
 
-[sudo]
-disabled = false
-symbol = "🧙"
-format = '[as $symbol ]($style)'
+[container]
+format = "🐳"  # 默认显示 ⬢，可替换
+style = "bold blue"
 
 # Replace the '❯' symbol in the prompt with '➜'
 # [character] # The name of the module we are configuring is 'character'
@@ -46,8 +45,8 @@ Debian = "🌀"
 Macos = ""
 
 [directory]
-format = "[ $path ]($style)"
-truncation_length = 3
+format = "[$path]($style)"
+truncation_length = 2
 truncation_symbol = "…/"
 truncate_to_repo = true
 
@@ -58,6 +57,7 @@ truncate_to_repo = true
 "Downloads" = " "
 "Music" = " "
 "Pictures" = " "
+"experiments" = "󰆧"
 # Keep in mind that the order matters. For example:
 # "Important Documents" = " 󰈙 "
 # will not be replaced, because "Documents" was already substituted before.
@@ -79,21 +79,13 @@ format = '[ $symbol $branch ]($style)'
 [git_status]
 format = '[$all_status$ahead_behind ]($style)'
 
-[golang]
-symbol = " "
-format = '[ $symbol ($version) ]($style)'
-
-[java]
-symbol = " "
-format = '[ $symbol ($version) ]($style)'
-
 [rust]
 symbol = ""
 format = '[ $symbol ($version) ]($style)'
 
 [python]
 symbol = " "
-format = '[ ${symbol}${pyenv_prefix}(${version} )(\($virtualenv\) )]($style)'
+format = '[${symbol}${pyenv_prefix}(${version})(\( $virtualenv\))]($style)'
 python_binary = 'python'
 version_format = 'v${raw}'
 
@@ -110,5 +102,5 @@ format = '[  $time ]($style)'
 
 
 [cmd_duration]
-min_time = 100
+min_time = 1_000
 format = '[ took $duration]($style)'
