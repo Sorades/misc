@@ -105,6 +105,10 @@ setup_nftables() {
     # 配合ip route重路由至prerouting
     # nft add rule ip clash output ip daddr @$PROXY_IPSET_NAME meta l4proto {tcp, udp} mark set $MARK_VALUE
     nft add rule ip clash output meta l4proto {tcp, udp} mark set $MARK_VALUE
+
+    ## 局域网设备访问 NetBird
+    nft add chain ip clash netbird_postrouting "{ type nat hook postrouting priority srcnat + 5 ; }"
+    nft add rule ip clash netbird_postrouting "ip saddr 192.168.1.0/24 ip daddr 100.114.0.0/16 oifname \"wt0\" counter masquerade"
 }
 
 # 将本机流量下一跳跳入回环, 使其走入prerouting完成tproxy, 设置socket transparent属性以保证tproxy可用
