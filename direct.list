@@ -34,6 +34,19 @@ DOMAIN-SUFFIX,polyu.hk
 DOMAIN-SUFFIX,ust.hk
 DOMAIN-SUFFIX,arxiv.org
 DOMAIN-SUFFIX,openreview.net
+# OpenUU Direct Rules (Clash / Mihomo / Surge)
+PROCESS-NAME,OpenUU
+PROCESS-NAME,OpenUUApp
+PROCESS-NAME,OpenUUProxy
+PROCESS-NAME,OpenUU.exe
+DOMAIN-SUFFIX,1kb.ren
+DOMAIN-SUFFIX,iroh.link
+DOMAIN,stun.chat.bilibili.com
+DOMAIN,stun.cloudflare.com
+DOMAIN,stun.relay.metered.ca
+DOMAIN,stun.douyucdn.cn
+DOMAIN,stun.sipgate.net
+DOMAIN,openuu-relay.1kb.ren
 IP-CIDR,8.148.211.247/32,no-resolve
 IP-CIDR,47.237.200.116/32,no-resolve
 IP-CIDR,48.218.164.203/32,no-resolve
